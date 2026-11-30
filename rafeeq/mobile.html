@@ -221,6 +221,10 @@ p{margin:0;font-size:14.5px;line-height:1.5;text-wrap:pretty}
 .proof span{font-size:11px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
 
 /* engine */
+.eng-toggle{display:flex;gap:0;margin-bottom:10px;border-radius:12px;overflow:hidden;border:1.5px solid rgba(255,255,255,.3)}
+.eng-toggle button{flex:1;background:transparent;color:#fff;border:0;padding:8px 0;font-size:12px;font-weight:600;font-family:inherit}
+.eng-toggle button.on{background:var(--gold);color:var(--teal)}
+.eng-view{display:none}.eng-view.on{display:block}
 .steps{display:flex;gap:5px}
 .steps button{flex:1;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:11px;padding:7px 0;font-size:11.5px;font-weight:600}
 .steps button.on{background:var(--gold);border-color:var(--gold);color:var(--teal)}
@@ -230,6 +234,29 @@ p{margin:0;font-size:14.5px;line-height:1.5;text-wrap:pretty}
 .stepd h3{color:var(--gold);margin-bottom:4px}
 .stepd p{font-size:13.5px;color:#E3ECE9}
 .hex{transition:fill .4s,stroke .3s,stroke-width .3s}
+/* admin dash */
+.adm-dash{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px}
+.adm-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.adm-hdr h3{color:#fff;font-size:14px;margin:0}
+.adm-hdr span{font-size:11px;color:var(--gold);background:rgba(227,167,47,.15);padding:3px 8px;border-radius:8px}
+.adm-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.adm-row:first-child{border:0}
+.adm-name{font-size:13px;color:#fff;font-weight:600;flex:1}
+.adm-score{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin:0 8px}
+.adm-score.red{background:rgba(200,85,61,.25);color:#C8553D}
+.adm-score.amber{background:rgba(227,167,47,.2);color:#E3A72F}
+.adm-score.green{background:rgba(76,138,63,.2);color:#4C8A3F}
+.adm-tag{font-size:10.5px;padding:3px 7px;border-radius:7px;font-weight:600}
+.adm-tag.alert{background:rgba(200,85,61,.18);color:#C8553D}
+.adm-tag.live{background:rgba(46,140,126,.18);color:#2E8C7E}
+.adm-tag.wait{background:rgba(227,167,47,.15);color:#E3A72F}
+.adm-nudge{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin-top:10px}
+.adm-nudge h4{font-size:12px;color:var(--gold);margin:0 0 6px}
+.adm-nrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid rgba(255,255,255,.06)}
+.adm-nrow:first-child{border:0}
+.adm-nrow span{font-size:12px;color:#E3ECE9}
+.adm-btn{font-size:11px;font-weight:700;border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:8px;padding:4px 10px;font-family:inherit}
+.adm-btn.approved{background:var(--gold);color:var(--teal);border-color:var(--gold)}
 
 /* bridge */
 .own{background:var(--teal);color:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -720,19 +747,47 @@ p{margin:0;font-size:14.5px;line-height:1.5;text-wrap:pretty}
       <div class="roi-num">~17 : 1</div>
       <div class="roi-label">return on every riyal invested</div>
     </div>
+    <p class="sm" style="color:var(--gold);text-align:center;font-weight:600;margin-bottom:6px">DALYs averted. QALYs gained. Healthy life-years. Riyals. One language for the board, the Ministry and Vision 2030.</p>
     <p class="sm mut">Conservative estimates using published Saudi burden-of-disease data. The model sharpens as real data replaces assumptions.</p>
   </div>
   <div class="src">Illustrative values. Healthy living has no shared definition or measure yet; this would be the one HHC owns. Idea informed by McKinsey Health Institute, September 2026.</div>
+  <div class="card" style="margin-top:14px;padding:13px 14px;border-left:3px solid var(--gold)">
+    <h3 style="color:var(--gold);font-size:14px;margin-bottom:4px">Rafeeq Engagement Index</h3>
+    <p class="xs" style="line-height:1.5">Every person and every neighbourhood gets an Engagement Index: how actively they're moving, screening, connecting and volunteering. It rolls up from person to block to neighbourhood to cluster. For HHC it's the earliest signal, because engagement moves months before claims do.</p>
+  </div>
 </section>
 
 <!-- 11 ENGINE -->
 <section class="f dk" data-dark data-t="The engine" data-s="AI behind the scenes">
   <div class="k">4 · The engine</div>
   <h2>AI agents run hundreds of neighborhoods. A person approves every campaign.</h2>
-  <div class="steps" id="steps"></div>
-  <div class="mapbox"><svg viewBox="0 0 300 190" id="hexmap"></svg></div>
-  <div class="stepd" id="stepd"></div>
-  <p class="xs">Cluster console: one map of every neighborhood's score, the campaigns running and the fixes waiting on partners.</p>
+  <div class="eng-toggle" id="engToggle">
+    <button class="on" data-ev="pipeline">AI pipeline</button>
+    <button data-ev="admin">Care team view</button>
+  </div>
+  <div class="eng-view on" id="ev-pipeline">
+    <div class="steps" id="steps"></div>
+    <div class="mapbox"><svg viewBox="0 0 300 190" id="hexmap"></svg></div>
+    <div class="stepd" id="stepd"></div>
+    <p class="xs">Cluster console: one map of every neighborhood's score, the campaigns running and the fixes waiting on partners.</p>
+  </div>
+  <div class="eng-view" id="ev-admin">
+    <div class="adm-dash">
+      <div class="adm-hdr"><h3>Cluster North - Neighborhoods</h3><span>Live now</span></div>
+      <div class="adm-row"><span class="adm-name">Al-Nada</span><span class="adm-score red">44</span><span class="adm-tag alert">Check low</span></div>
+      <div class="adm-row"><span class="adm-name">Al-Malqa</span><span class="adm-score amber">58</span><span class="adm-tag live">Campaign live</span></div>
+      <div class="adm-row"><span class="adm-name">Al-Yasmin</span><span class="adm-score green">75</span><span class="adm-tag live">On track</span></div>
+      <div class="adm-row"><span class="adm-name">Al-Qirawan</span><span class="adm-score red">49</span><span class="adm-tag wait">Fix pending</span></div>
+      <div class="adm-row"><span class="adm-name">Al-Sahafa</span><span class="adm-score amber">70</span><span class="adm-tag live">Campaign live</span></div>
+    </div>
+    <div class="adm-nudge">
+      <h4>Pending approval</h4>
+      <div class="adm-nrow"><span>Screening day - Al-Nada mosque</span><button class="adm-btn" data-approve>Approve</button></div>
+      <div class="adm-nrow"><span>Walking challenge - Al-Qirawan</span><button class="adm-btn" data-approve>Approve</button></div>
+      <div class="adm-nrow"><span>Lighting fix request - municipality</span><button class="adm-btn" data-approve>Approve</button></div>
+    </div>
+    <p class="xs" style="margin-top:10px">The care team sees who's falling behind, which nudges and campaigns are live, and which fixes wait on partners. The agents propose. The care team approves, adjusts or overrides.</p>
+  </div>
 </section>
 
 <!-- 12 BRIDGE -->
@@ -769,7 +824,10 @@ p{margin:0;font-size:14.5px;line-height:1.5;text-wrap:pretty}
       <div><span>Fixes closed with partners</span><span>LEADING</span></div>
       <div><span>Neighborhood score movement</span><span>LEADING</span></div>
       <div class="lag" style="border:0"><span>ED visits and admissions per 1,000</span><span>LAGGING</span></div>
+      <div style="border-top:1px solid rgba(255,255,255,.12);padding-top:6px;margin-top:4px"><span>Patient-reported outcomes (PROMs)</span><span style="color:var(--gold)">REPORTED</span></div>
+      <div><span>Wellbeing survey (OECD PaRIS-aligned)</span><span style="color:var(--gold)">REPORTED</span></div>
     </div>
+    <p class="xs" style="margin-top:8px">We don't only measure what happens to people - we ask them. PaRIS-aligned surveys let HHC benchmark resident-reported health against other systems internationally.</p>
   </div>
 </section>
 
@@ -928,6 +986,17 @@ function drawDraw(){const th=1500,need=Math.max(0,th-pts);document.getElementByI
 /* clocks */
 const clk=[['90-minute drop','after each drop',24,'var(--red)','bolt'],['Block race','every week',8,'var(--teal2)','home'],['Neighborhood','every month',3,'var(--teal)','pin'],['Season table','every 12 weeks',1,'var(--gold)','trophy']];
 document.getElementById('clocks').innerHTML=clk.map(([t,s,n,c,ic])=>{let p='';const w=220/n;for(let k=0;k<n;k++){const x=4+k*w;p+='<path d="M'+x+' 22 L'+(x+w-3)+' 6" stroke="'+c+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>';if(k>0)p+='<line x1="'+x+'" y1="2" x2="'+x+'" y2="24" stroke="#9DBAB5" stroke-dasharray="2 2"/>'}return '<div class="ck"><span class="ci" style="color:'+c+'">'+svg(ic)+'</span><div><b>'+t+'</b><small>Resets '+s+'</small></div><svg viewBox="0 0 228 26" preserveAspectRatio="none">'+p+'</svg></div>'}).join('');
+
+/* engine toggle */
+document.querySelectorAll('#engToggle button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#engToggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.eng-view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('ev-'+b.dataset.ev).classList.add('on');
+});
+document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{
+  b.textContent='Approved';b.classList.add('approved');b.disabled=true;
+});
 
 /* engine */
 const hexes=[[60,40,72],[120,40,58],[180,40,81],[240,40,66],[30,92,63],[90,92,44],[150,92,75],[210,92,70],[270,92,55],[60,144,68],[120,144,77],[180,144,61],[240,144,49]];
