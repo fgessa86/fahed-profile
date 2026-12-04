@@ -784,6 +784,14 @@ footer{padding-bottom:110px!important}
 .imp[data-k="rafeeq"] .impbtn{align-self:end}
 @media(max-width:900px){.imp[data-k="rafeeq"] .imph{grid-template-columns:minmax(0,1fr);padding:22px 20px}.imp[data-k="rafeeq"] .impl,.imp[data-k="rafeeq"] .roic,.imp[data-k="rafeeq"] .impbtn{grid-column:1;grid-row:auto}.imp[data-k="rafeeq"] .impbtn{justify-self:start}}
 @media(max-width:560px){.imp[data-k="rafeeq"] .impsub{grid-template-columns:minmax(0,1fr)}}
+
+.scp{display:inline-flex;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:10px;gap:2px}
+.scp button{border:0;background:none;border-radius:999px;padding:6px 12px;font:600 12.5px Inter,sans-serif;color:var(--body);cursor:pointer;min-height:32px}
+.scp button[aria-pressed="true"]{background:var(--deep);color:#fff}
+.scp button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.impl{display:flex;flex-direction:column}.impl>small:first-of-type{align-self:flex-start}
+.impctl select:disabled{opacity:.5}
+.impctl label:has(select[data-i="cluster"]){display:none}.impctl{grid-template-columns:minmax(0,1fr)}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1132,7 +1140,7 @@ document.querySelectorAll('.shift .more').forEach(b=>b.addEventListener('click',
 
 /* impact calculators */
 (()=>{const M=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v));
-const SAR=v=>(v<0?'−':'')+'SAR '+(Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.round(Math.abs(v)/1e3)+'K':Math.round(Math.abs(v)));
+const SAR=v=>(v<0?'−':'')+'SAR '+(Math.abs(v)>=1e9?(Math.abs(v)/1e9).toFixed(2)+'B':Math.abs(v)>=1e6?(Math.abs(v)/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.round(Math.abs(v)/1e3)+'K':Math.round(Math.abs(v)));
 const P=g=>Math.round(g*100)+'%';
 const calcs={
 record:(a,pop,g)=>{const pts=pop*a.seen/100,labs=pts*a.labs,rl=labs*a.rep/100,al=rl*a.avoid/100,gl=al*g,img=pts*a.img,gi=img*a.rep/100*a.avoid/100*g,sl=gl*a.clab,si=gi*a.cimg,hrs=pts*a.visits*a.mins*g/60,fte=hrs/2000,val=hrs*a.chr;
@@ -1166,6 +1174,7 @@ return {out:{cash:SAR(dn+hn),s1:M(de+he),s2:M(de)},steps:[
 ['People with high blood pressure','People served × '+a.htp+'%',M(ht)],['Join Heart Steady','High BP × '+a.htu+'% × '+P(g),M(he)],['Net saving per member','SAR '+a.hts+' avoided − SAR '+a.htc+' program cost','SAR '+(a.hts-a.htc)],['Blood pressure net saving','Members × net per member',SAR(hn),'sub'],
 ['Two programs, net','Diabetes + blood pressure',SAR(dn+hn),'tot']]}}};
 
+let SCOPE='cluster';const TOTALPOP=['Saudi Arabia',35300000];
 const ROIUP=(box,o)=>{let bx=box.querySelector('.roib');if(!bx){bx=document.createElement('div');bx.className='roib';const bw=document.createElement('div');bw.className='roibw';bw.innerHTML='<h4>Where the money goes</h4>';bw.appendChild(bx);box.querySelector('.impgrid').before(bw);
 const lv=box.querySelector('[data-lv="rcost"]');if(lv){const m=document.createElement('i');m.className='bem';lv.appendChild(m)}
 const cw=document.createElement('div');cw.className='roic';cw.innerHTML='<h4>Return as rewards get richer</h4><svg viewBox="0 0 470 180" aria-label="Return per SAR 1 by reward budget"></svg><p>What HHC gets back for SAR 1 at each reward budget per user.</p>';box.querySelector('.imph').insertBefore(cw,box.querySelector('.impbtn'))}
@@ -1177,15 +1186,15 @@ const cr=Math.min(200,Math.max(10,o.rcost)),cy=Y(isFinite(o.roi)?o.roi:cap);
 sv.innerHTML='<path d="M40 150H450M40 20V150" stroke="#D3E2DE"/><path d="M40 '+Y(1)+'H450" stroke="#D9534F" stroke-dasharray="4 4"/><text x="450" y="'+(Y(1)-6)+'" text-anchor="end" font-size="11" fill="#A33A2F">SAR 1 back for SAR 1</text><polyline points="'+pts.join(' ')+'" fill="none" stroke="#2E8C7E" stroke-width="3" stroke-linejoin="round"/><circle cx="'+X(cr)+'" cy="'+cy+'" r="6" fill="#E3A72F" stroke="#fff" stroke-width="2"/><text x="'+(X(cr)+10)+'" y="'+(cy-6)+'" font-size="11.5" font-weight="700" fill="#0D3B3E">Current plan</text><g font-size="10.5" fill="#7A8A94" text-anchor="middle"><text x="40" y="168">SAR 10</text><text x="245" y="168">SAR 100</text><text x="440" y="168">SAR 200</text></g><text x="34" y="24" text-anchor="end" font-size="10.5" fill="#7A8A94">20×</text><text x="34" y="153" text-anchor="end" font-size="10.5" fill="#7A8A94">0</text>'}};
 document.querySelectorAll('.imp').forEach(box=>{const k=box.dataset.k,cfg=IMPACT[k],f=calcs[k];if(!f)return;
 const run=()=>{const a={};cfg.inputs.forEach(x=>{const el=box.querySelector('[data-i="'+x[0]+'"]');let v=parseFloat(el.value);if(isNaN(v))v=x[2];a[x[0]]=v});
-const ci=+box.querySelector('[data-i="cluster"]').value,pop=CLUSTERS[ci][1],g=+box.querySelector('[data-i="g"]').value/100;
+const ci=+box.querySelector('[data-i="cluster"]').value,tot=SCOPE==='total',pop=tot?TOTALPOP[1]:CLUSTERS[ci][1],g=+box.querySelector('[data-i="g"]').value/100;box.querySelector('[data-i="cluster"]').disabled=tot;box.querySelectorAll('.scp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===SCOPE)));
 const r=f(a,pop,g);Object.entries(r.out).forEach(([o,v])=>{const el=box.querySelector('[data-o="'+o+'"]');if(el)el.textContent=v});
 box.querySelector('[data-o="g"]').textContent=P(g);box.querySelector('[data-o="pop"]').textContent=M(pop);
 box.querySelector('.impl small').textContent=(cfg.label||'Impact if we reach ')+P(g)+' of the goal';if(r.roi)ROIUP(box,r.roi);
-box.querySelector('[data-o="cl"]').textContent=CLUSTERS[ci][0]+', '+M(pop)+' people. Yearly, once the change is in place.';
+box.querySelector('[data-o="cl"]').textContent=(tot?TOTALPOP[0]+', 35.3M people (GASTAT, 2024)':CLUSTERS[ci][0]+', '+M(pop)+' people')+'. Yearly, once the change is in place.';
 box.querySelector('[data-o="calc"]').innerHTML=r.steps.map(s=>'<li class="'+(s[3]||'')+'"><span>'+s[0]+'<small>'+s[1]+'</small></span><b>'+s[2]+'</b></li>').join('')};
 box.querySelectorAll('[data-r]').forEach(rg=>{const nb=box.querySelector('[data-i="'+rg.dataset.r+'"]');rg.addEventListener('input',()=>{nb.value=rg.value;run()});nb.addEventListener('input',()=>{rg.value=nb.value})});
 box.querySelectorAll('input:not([data-r]),select').forEach(el=>el.addEventListener('input',()=>{if(el.dataset.i==='cluster'){document.querySelectorAll('.imp [data-i="cluster"]').forEach(s=>{if(s!==el){s.value=el.value;s.dispatchEvent(new Event('sync'))}})}run()}));
-box.querySelector('[data-i="cluster"]').addEventListener('sync',run);
+box.querySelector('[data-i="cluster"]').addEventListener('sync',run);box._run=run;const sc=document.createElement('div');sc.className='scp';sc.setAttribute('role','group');sc.setAttribute('aria-label','Population');sc.innerHTML='<button type="button" data-s="cluster" aria-pressed="true">Riyadh Second Cluster</button><button type="button" data-s="total" aria-pressed="false">KSA</button>';box.querySelector('.impl').prepend(sc);sc.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{SCOPE=b.dataset.s;document.querySelectorAll('.imp').forEach(x=>x._run&&x._run())}));
 box.querySelector('.impbtn').addEventListener('click',()=>{const o=!box.classList.contains('open');box.classList.toggle('open',o);box.querySelector('.impbtn').setAttribute('aria-expanded',String(o))});run();});})();
 document.querySelectorAll('.cpc').forEach(c=>{const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){c.classList.add('in');o.disconnect()}}),{threshold:.3});o.observe(c)});
 (()=>{const g=document.getElementById('p5g');if(!g)return;const o=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){g.classList.add('in');o.disconnect()}}),{threshold:.25});o.observe(g)})();
