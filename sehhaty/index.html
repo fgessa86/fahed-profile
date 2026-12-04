@@ -450,7 +450,7 @@ footer{padding-bottom:110px!important}
 @media(prefers-reduced-motion:reduce){.shift .det,.shift .mv>p,.shift .mv>ul{transition:none}}
 /* why: titles always, sentences on demand */
 .shift .why .wi span:not(.ic){display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s,margin .3s}
-.shift.open .why .wi span:not(.ic){max-height:8em;opacity:1;margin-top:4px}
+.shift.open .why .wi span:not(.ic){max-height:30em;opacity:1;margin-top:4px}
 .shift .why{margin-top:28px}
 .shift .why .wi{align-items:center}.shift.open .why .wi{align-items:start}
 .shift .more+.buildh{margin-top:36px}
@@ -792,6 +792,42 @@ footer{padding-bottom:110px!important}
 .impl{display:flex;flex-direction:column}.impl>small:first-of-type{align-self:flex-start}
 .impctl select:disabled{opacity:.5}
 .impctl label:has(select[data-i="cluster"]){display:none}.impctl{grid-template-columns:minmax(0,1fr)}
+
+/* ===== Button system ===== */
+/* Primary: amber, used for "Show more" */
+.blwb button{background:var(--amber);color:#0D2326;border:0;box-shadow:0 10px 24px rgba(227,167,47,.38),inset 0 -2px 0 rgba(0,0,0,.08);font-weight:700;transition:transform .15s,box-shadow .2s,background .2s}
+.blwb button:hover{background:#D49717;transform:translateY(-1px);box-shadow:0 14px 28px rgba(227,167,47,.45)}
+.blwb button:active{transform:translateY(0)}
+.blwb.on button{background:#fff;color:var(--deep);border:2px solid var(--deep);box-shadow:none}
+.blwb button i{width:10px;height:10px;border-width:0 2.5px 2.5px 0}
+/* Secondary: white with teal outline and a round chevron badge */
+.impbtn,.shift .more{background:#fff!important;color:var(--deep)!important;border:2px solid var(--teal)!important;font-weight:700!important;padding:0 8px 0 18px!important;gap:12px!important;box-shadow:0 4px 12px rgba(13,59,62,.08);transition:background .2s,color .2s,transform .15s,box-shadow .2s}
+.impbtn i,.shift .more i{box-sizing:content-box;width:7px!important;height:7px!important;border:0!important;background:none;position:relative;flex:none}
+.impbtn i::before,.shift .more i::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:var(--tint)}
+.impbtn i::after,.shift .more i::after{content:"";position:absolute;inset:0;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal)}
+.impbtn,.shift .more{padding-right:22px!important}
+.impbtn:hover,.shift .more:hover{background:var(--teal)!important;color:#fff!important;transform:translateY(-1px);box-shadow:0 8px 18px rgba(46,140,126,.25)}
+.impbtn:hover i::before,.shift .more:hover i::before{background:rgba(255,255,255,.18)}
+.impbtn:hover i::after,.shift .more:hover i::after{border-color:#fff}
+.impbtn:focus-visible,.shift .more:focus-visible,.blwb button:focus-visible{outline:3px solid var(--amber)!important;outline-offset:3px}
+/* Hidden controls inside the faded area are not shown until expanded */
+.blw:not(.on) .more{visibility:hidden}
+/* Link buttons in the role section */
+.links a{border:2px solid var(--teal)!important;background:#fff!important;color:var(--deep)!important;font-weight:600!important;box-shadow:0 4px 12px rgba(13,59,62,.06);transition:background .2s,color .2s,transform .15s}
+.links a svg{stroke:var(--teal)}
+.links a::after{content:"";width:6px;height:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:2px;opacity:.7}
+.links a:hover{background:var(--teal)!important;color:#fff!important;transform:translateY(-1px)}.links a:hover svg{stroke:#fff}
+/* Segmented controls: a visible track, selected = filled */
+.scp{background:var(--tint)!important;border:1px solid #C5DDD6!important;box-shadow:inset 0 1px 2px rgba(13,59,62,.08)}
+.scp button{color:var(--deep)!important}
+.scp button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.7)}
+.scp button[aria-pressed="true"]{background:var(--deep)!important;color:#fff!important;box-shadow:0 2px 6px rgba(13,59,62,.25)}
+.shift .toggle{display:inline-flex;gap:3px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid #3B6E72}
+.shift .toggle button{border:0!important}
+.shift .toggle button:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.1)}
+/* Program tiles read as clickable */
+.prg{transition:transform .15s,box-shadow .2s}.prg:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(13,59,62,.12)}
+@media(prefers-reduced-motion:reduce){.blwb button,.impbtn,.shift .more,.links a,.prg{transition:none}.blwb button:hover,.impbtn:hover,.shift .more:hover,.links a:hover,.prg:hover{transform:none}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
