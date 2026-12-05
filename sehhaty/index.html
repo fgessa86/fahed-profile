@@ -844,6 +844,32 @@ footer{padding-bottom:110px!important}
 .morew .more:hover{color:var(--deep)!important;background:none!important}
 .morew .more i{width:7px!important;height:7px!important}.morew .more i::before{display:none}.morew .more i::after{border-color:currentColor!important}
 @media(max-width:1060px){.morew{margin-top:12px!important}}
+
+.stw{margin-top:clamp(28px,4vw,48px)}
+.stabs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:12px}
+.stb{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px 16px;cursor:pointer;font:inherit;color:var(--body);transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}
+.stb:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 10px 22px rgba(13,59,62,.1)}
+.stb:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.sth{display:flex;align-items:center;gap:8px}.sti{width:30px;height:30px;border-radius:9px;background:var(--tint);color:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}.sti svg{width:18px;height:18px}
+.sth small{font-weight:600;font-size:13px;color:var(--ink)}
+.stb b{display:block;font:600 26px Sora,Inter,sans-serif;color:var(--ink);margin-top:10px;letter-spacing:-.3px}
+.stb p{margin:4px 0 0;font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stb[aria-selected="true"]{background:linear-gradient(120deg,var(--deep),#14504F);border-color:var(--deep);box-shadow:0 14px 30px rgba(13,59,62,.25);transform:none}
+.stb[aria-selected="true"] .sti{background:rgba(255,255,255,.12);color:var(--amber)}.stb[aria-selected="true"] small{color:#fff}.stb[aria-selected="true"] b{color:#fff}.stb[aria-selected="true"] .stv{color:var(--amber)}.stb[aria-selected="true"] p{color:#CFE5DF}
+.stb[aria-selected="true"]:after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;background:#14504F;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+.stps{margin-top:18px}.stp{animation:stin .35s ease}@keyframes stin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stp .imp{margin-top:0}.stp .impbig{display:none}.stp .impl>small:not(.impcl){display:none}
+.stp-imp .impsub{margin-top:8px;font-size:15px}.stp-imp .impsub b{font-size:20px}
+.stp .bhead{display:none}.stp .ppw{margin-top:0}
+.stp .why{margin-top:0}.stp .why h3{display:none}.stp .why .wi span:not(.ic){max-height:none!important;opacity:1!important;margin-top:4px}
+.stp-cx>h3{display:none}.stp .cxs{margin-top:0}
+.tabbed .morew{margin-top:-30px!important}
+@media(prefers-reduced-motion:reduce){.stp{animation:none}.stb{transition:none}}
+@media(max-width:1060px){.stabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stb[aria-selected="true"]:after{display:none}.tabbed .morew{margin-top:12px!important}}
+@media(max-width:560px){.stb{padding:12px}.stb b{font-size:21px;white-space:nowrap}.sth small{font-size:12px}}
+.why .wgrid,.why>div{align-items:start!important}.why .wi{align-items:flex-start!important;align-self:start}.why .wi .ic{margin-top:0;flex:none}.why .wi>div,.why .wi>span:not(.ic){align-self:flex-start}
+.stp-prog>h3{display:none}.stp-prog .pgh{margin-top:4px;padding-top:6px}
+.stb{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1187,7 +1213,31 @@ sec.querySelectorAll('.hn').forEach(n=>{n.addEventListener('mouseenter',()=>show
 sec.querySelectorAll('.vtog button').forEach(b=>b.addEventListener('click',()=>{const h=b.dataset.v==='h';sec.querySelectorAll('.vtog button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));jv.hidden=h;hv.hidden=!h;if(h){hv.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>hv.classList.add('in')))}}));
 if(matchMedia('(max-width: 900px)').matches)hv.classList.add('in');})();
 
-document.querySelectorAll('section.shift').forEach(sec=>{const imp=sec.querySelector('.imp');if(!imp)return;const w=imp.parentElement;const box=document.createElement('div');box.className='blw';box.id='blw-'+sec.id;let n=imp.nextSibling;while(n){const nx=n.nextSibling;box.appendChild(n);n=nx}if(!box.children.length)return;w.appendChild(box);const bw=document.createElement('div');bw.className='blwb';bw.innerHTML='<button type="button" aria-expanded="false" aria-controls="'+box.id+'"><span class="o">Show more</span><span class="c">Show less</span><i aria-hidden="true"></i></button>';w.appendChild(bw);const b=bw.querySelector('button');b.addEventListener('click',()=>{const o=!box.classList.contains('on');box.classList.toggle('on',o);bw.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));if(!o)sec.querySelector('.imp').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})})});
+
+const TABS=new Set(['record','guided','team','rafeeq','programs']);
+const STI={prog:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',imp:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',build:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',why:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',cx:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11l9.4-4.8M7.3 13l9.4 4.8"/>'};
+const buildTabs=sec=>{const imp=sec.querySelector('.imp'),w=imp.parentElement,id=sec.id;
+const grp={imp:[imp],build:[...w.querySelectorAll(':scope>.bhead,:scope>.ppw,:scope>.ppo,:scope>.morew,:scope>.moves')],why:[...w.querySelectorAll(':scope>.why')],cx:[]};
+grp.prog=[];const pgs=w.querySelector(':scope>.pgs');if(pgs){const ph=w.querySelector(':scope>.pgh');const hb=ph&&ph.previousElementSibling;if(hb&&hb.tagName==='H3')grp.prog.push(hb);if(ph)grp.prog.push(ph);grp.prog.push(pgs)}
+const cxs=w.querySelector(':scope>.cxs');if(cxs){const h=cxs.previousElementSibling;if(h&&h.tagName==='H3')grp.cx.push(h);grp.cx.push(cxs)}
+const cards=[...sec.querySelectorAll('.ppg b')].map(b=>b.textContent),whys=[...sec.querySelectorAll('.why .wi b')].map(b=>b.textContent),parts=cxs?[...cxs.querySelectorAll('.cxf>b')].map(b=>b.getAttribute('aria-label')||b.textContent):[];
+const lc=s=>/^[A-Z][a-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+const prgs=pgs?[...pgs.querySelectorAll('button b, .prg b')].map(b=>b.textContent):[];
+const T=[['imp','Impact','…','a year at 50% of the goal'],['prog','Programs',prgs.length+' programs',prgs.map(x=>x.split(':')[0]).join(', ')],['build','What we would build',cards.length+' features',cards.map((c,i)=>i?lc(c):c).join(', ')],['why','Why it matters',whys.length+' reasons',whys.slice(0,2).join('. ')],['cx','How it connects',parts.length+' partners',parts.join(', ')]].filter(x=>grp[x[0]]&&grp[x[0]].length&&(x[0]!=='cx'||parts.length)&&(x[0]!=='prog'||prgs.length));
+const box=document.createElement('div');box.className='stw';
+box.style.setProperty('--n',T.length);box.innerHTML='<div class="stabs" role="tablist" aria-label="'+e(sec.querySelector('h2').textContent)+' details">'+T.map((x,k)=>'<button type="button" role="tab" class="stb" id="stb-'+id+'-'+x[0]+'" aria-controls="stp-'+id+'-'+x[0]+'" aria-selected="'+(k===0)+'" tabindex="'+(k===0?0:-1)+'"><span class="sth"><span class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+STI[x[0]]+'</svg></span><small>'+x[1]+'</small></span><b'+(x[0]==='imp'?' class="stv"':'')+'>'+e(x[2])+'</b><p>'+e(x[3])+'</p></button>').join('')+'</div><div class="stps"></div>';
+w.insertBefore(box,imp);const ps=box.querySelector('.stps');
+T.forEach((x,k)=>{const p=document.createElement('div');p.className='stp stp-'+x[0];p.id='stp-'+id+'-'+x[0];p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','stb-'+id+'-'+x[0]);if(k)p.hidden=true;grp[x[0]].forEach(n=>p.appendChild(n));ps.appendChild(p)});
+sec.classList.add('tabbed');
+const cash=imp.querySelector('[data-o="cash"]'),stv=box.querySelector('.stv'),cl=imp.querySelector('[data-o="cl"]'),stp1=box.querySelector('.stb p');
+const sync=()=>{if(stv)stv.textContent=cash.textContent;const where=((imp.querySelector('.scp [aria-pressed="true"]')||{dataset:{}}).dataset.s==='total'?'KSA':'Riyadh Second');if(stp1&&id==='rafeeq'){stp1.textContent='back for every SAR 1 HHC puts into rewards, '+where;return}
+if(stp1)stp1.textContent='a year, '+((imp.querySelector('.scp [aria-pressed="true"]')||{dataset:{}}).dataset.s==='total'?'KSA':'Riyadh Second')+', at '+imp.querySelector('.impl small').textContent.replace(/.*reach /,'').replace(' of the goal','')+' of the goal'};
+sync();new MutationObserver(sync).observe(cash,{childList:true,characterData:true,subtree:true});
+const tabs=[...box.querySelectorAll('.stb')],sel=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((b,k)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(d){ev.preventDefault();const n=tabs[(k+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+};
+document.querySelectorAll('section.shift').forEach(sec=>{if(TABS.has(sec.id)&&sec.querySelector('.imp'))buildTabs(sec)});
+document.querySelectorAll('section.shift').forEach(sec=>{const imp=sec.querySelector('.imp');if(!imp||TABS.has(sec.id))return;const w=imp.parentElement;const box=document.createElement('div');box.className='blw';box.id='blw-'+sec.id;let n=imp.nextSibling;while(n){const nx=n.nextSibling;box.appendChild(n);n=nx}if(!box.children.length)return;w.appendChild(box);const bw=document.createElement('div');bw.className='blwb';bw.innerHTML='<button type="button" aria-expanded="false" aria-controls="'+box.id+'"><span class="o">Show more</span><span class="c">Show less</span><i aria-hidden="true"></i></button>';w.appendChild(bw);const b=bw.querySelector('button');b.addEventListener('click',()=>{const o=!box.classList.contains('on');box.classList.toggle('on',o);bw.classList.toggle('on',o);b.setAttribute('aria-expanded',String(o));if(!o)sec.querySelector('.imp').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})})});
 document.querySelectorAll('.shift .more').forEach(b=>b.addEventListener('click',()=>{const s=b.closest('.shift'),o=!s.classList.contains('open');s.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}));
 
 /* impact calculators */
