@@ -1473,7 +1473,7 @@ show(0);}
 <section class="sect alt" id="gamify"><div class="wrap">
 <header class="shd"><div><span class="pnum"><i>4</i><span>Gamify</span></span>
 <h2>A season with levels, built on the walking challenge and Rafeeq</h2></div>
-<p class="dl">The walking challenge already exists behind an unlabeled trophy, with one national top-50 board. We bring it forward, score it by neighborhood per person, and tie levels to the 16-week season.</p></header>
+<p class="dl">The walking challenge already exists behind an unlabeled trophy, with one national top-50 board. We bring it forward, score it by neighborhood per person, and tie levels to the 16-week&nbsp;season.</p></header>
 <div class="lad"><div class="lv"><div class="bar" data-n="1" style="height:96px"><svg class="ico"><use href="#sun"/></svg></div></div><div class="lv"><div class="bar" data-n="2" style="height:120px"><svg class="ico"><use href="#route"/></svg></div></div><div class="lv"><div class="bar" data-n="3" style="height:144px"><svg class="ico"><use href="#apple"/></svg></div></div><div class="lv"><div class="bar" data-n="4" style="height:168px"><svg class="ico"><use href="#trophy"/></svg></div></div><div class="lv top"><div class="bar" data-n="5" style="height:190px"><svg class="ico"><use href="#users"/></svg></div></div></div>
 <div class="lvx"><div><b>Starter</b><small>Weeks 1 to 3</small><span>First ritual, invites family</span></div><div><b>Walker</b><small>Weeks 4 to 7</small><span>30 walks, first lesson badge</span></div><div><b>Steady</b><small>Weeks 8 to 11</small><span>Plate swaps become habit</span></div><div><b>Reverser</b><small>Weeks 12 to 16</small><span>Finale: the HbA1c test</span></div><div><b>Champion</b><small>After the season</small><span>Brings a family member in for a check</span></div></div>
 <div class="mech">
@@ -2031,17 +2031,15 @@ h1,h2,h3,h4,h5,.m *,.amg *,.stdet td,.lanes *,.rtbl *,.mc dd,.gate,.chips *,.cyr
 <div class="zm" role="group" aria-label="Page zoom"><button data-z="-1" aria-label="Zoom out">−</button><span id="zmv">100%</span><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" class="zr" aria-label="Reset zoom">Fit</button></div>
 <style>.zm{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 10px 30px -16px #0D3B3E80;font:600 13px Sora,Inter,sans-serif;color:var(--ink)}
 .zm button{all:unset;cursor:pointer;min-width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px}.zm button:hover{background:var(--tint)}.zm .zr{font-size:12px;padding:0 10px}.zm span{min-width:44px;text-align:center}
-.zm button:focus-visible{outline:2px solid var(--amber)}@media print{.zm{display:none}}@media(max-width:760px),(hover:none){.zm{display:none}}@media(min-width:861px) and (max-width:1279px){.prow:has(>.sxp:nth-child(4)),.mphones,#crRow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:28px 14px!important}
-.prow:has(>.sxp:nth-child(4)) .sxz,.mphones .sxz,#crRow .sxz{zoom:var(--pz,.9)}
-.prow:has(>.sxp:nth-child(4)) figcaption,.mphones figcaption,#crRow figcaption{max-width:calc(240px * var(--pz,.9))}}
-@media(min-width:861px) and (max-width:959px){:root{--pz:.7}}
-@media(min-width:960px) and (max-width:1059px){:root{--pz:.79}}
-@media(min-width:1060px) and (max-width:1179px){:root{--pz:.86}}
-@media(min-width:1180px) and (max-width:1279px){:root{--pz:.94}}
+.zm button:focus-visible{outline:2px solid var(--amber)}@media print{.zm{display:none}}@media(max-width:760px),(hover:none){.zm{display:none}}@media(min-width:861px){.prow:has(.sxz),.mphones,#crRow{display:grid!important;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important;column-gap:28px!important;row-gap:28px!important;justify-items:center;max-width:none!important}
+.prow .sxz,.mphones .sxz{zoom:var(--pz,1)}.prow figcaption,.mphones figcaption{max-width:calc(240px * var(--pz,1))!important}}
+.wrap{max-width:1400px;padding:0 max(4vw,18px)}
 </style>
 <script>{const st=[50,60,67,75,80,90,100,110,125];let z=100;try{z=+localStorage.getItem('sx-zoom')||100}catch(e){}
 const zv=document.getElementById('zmv');const ap=()=>{document.body.style.zoom=z/100;zv.textContent=z+'%';try{localStorage.setItem('sx-zoom',z)}catch(e){}};
 document.querySelector('.zm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=+b.dataset.z;if(d===0){z=z===100?75:100}else{let i=st.indexOf(z);if(i<0)i=6;z=st[Math.max(0,Math.min(st.length-1,i+d))]}ap()});ap()}</script>
+<script>{const fit=()=>{const wide=innerWidth>=861;for(const r of document.querySelectorAll('.prow,.mphones')){const k=[...r.children].filter(c=>c.querySelector&&c.querySelector('.sxz'));if(!k.length)continue;const n=Math.min(k.length,4);r.style.setProperty('--n',n);if(!wide){r.style.setProperty('--pz',1);continue}const W=r.clientWidth,g=28;const z=Math.min(1,(W-g*(n-1))/(n*240));r.style.setProperty('--pz',z.toFixed(3))}};
+addEventListener('resize',fit);addEventListener('load',fit);fit();const pp=document.getElementById('propPanel');if(pp)new MutationObserver(fit).observe(pp,{childList:true,subtree:false});document.addEventListener('click',()=>setTimeout(fit,0))}</script>
 <footer class="ftr"><div class="wrap"><span>Sehhaty Tomorrow · Diabetes · draft for discussion</span><span>Fahed Al Essa · fahedalessa.com</span></div></footer>
 
 <script>
