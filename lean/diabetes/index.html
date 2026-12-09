@@ -2031,7 +2031,13 @@ h1,h2,h3,h4,h5,.m *,.amg *,.stdet td,.lanes *,.rtbl *,.mc dd,.gate,.chips *,.cyr
 <div class="zm" role="group" aria-label="Page zoom"><button data-z="-1" aria-label="Zoom out">−</button><span id="zmv">100%</span><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" class="zr" aria-label="Reset zoom">Fit</button></div>
 <style>.zm{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 10px 30px -16px #0D3B3E80;font:600 13px Sora,Inter,sans-serif;color:var(--ink)}
 .zm button{all:unset;cursor:pointer;min-width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:17px}.zm button:hover{background:var(--tint)}.zm .zr{font-size:12px;padding:0 10px}.zm span{min-width:44px;text-align:center}
-.zm button:focus-visible{outline:2px solid var(--amber)}@media print{.zm{display:none}}@media(max-width:760px),(hover:none){.zm{display:none}}@media(min-width:861px) and (max-width:1199px){.prow:has(>.sxp:nth-child(4)),.mphones,#crRow{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.zm button:focus-visible{outline:2px solid var(--amber)}@media print{.zm{display:none}}@media(max-width:760px),(hover:none){.zm{display:none}}@media(min-width:861px) and (max-width:1279px){.prow:has(>.sxp:nth-child(4)),.mphones,#crRow{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:28px 14px!important}
+.prow:has(>.sxp:nth-child(4)) .sxz,.mphones .sxz,#crRow .sxz{zoom:var(--pz,.9)}
+.prow:has(>.sxp:nth-child(4)) figcaption,.mphones figcaption,#crRow figcaption{max-width:calc(240px * var(--pz,.9))}}
+@media(min-width:861px) and (max-width:959px){:root{--pz:.7}}
+@media(min-width:960px) and (max-width:1059px){:root{--pz:.79}}
+@media(min-width:1060px) and (max-width:1179px){:root{--pz:.86}}
+@media(min-width:1180px) and (max-width:1279px){:root{--pz:.94}}
 </style>
 <script>{const st=[50,60,67,75,80,90,100,110,125];let z=100;try{z=+localStorage.getItem('sx-zoom')||100}catch(e){}
 const zv=document.getElementById('zmv');const ap=()=>{document.body.style.zoom=z/100;zv.textContent=z+'%';try{localStorage.setItem('sx-zoom',z)}catch(e){}};
